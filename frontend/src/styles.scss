@@ -1,0 +1,156 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* === iFood Theme Colors === */
+:root {
+  --ifood-red: #EA1D2C;
+  --ifood-red-dark: #D61A27;
+  --ifood-red-light: #FF3B47;
+  --ifood-gray-light: #F5F5F5;
+  --ifood-gray: #717171;
+  --ifood-gray-dark: #3E3E3E;
+  --ifood-white: #FFFFFF;
+  --ifood-shadow: rgba(0, 0, 0, 0.08);
+  --ifood-shadow-hover: rgba(0, 0, 0, 0.15);
+}
+
+/* === Global Styles === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--ifood-gray-light);
+  color: var(--ifood-gray-dark);
+}
+
+/* Padding apenas quando há navbar (usuário logado) */
+body:has(app-navbar) {
+  padding-top: 70px;
+}
+
+/* === Bootstrap Overrides === */
+.btn-primary {
+  background-color: var(--ifood-red);
+  border-color: var(--ifood-red);
+  
+  &:hover {
+    background-color: var(--ifood-red-dark);
+    border-color: var(--ifood-red-dark);
+  }
+  
+  &:focus, &:active {
+    background-color: var(--ifood-red-dark);
+    border-color: var(--ifood-red-dark);
+    box-shadow: 0 0 0 0.25rem rgba(234, 29, 44, 0.25);
+  }
+}
+
+.bg-primary {
+  background-color: var(--ifood-red) !important;
+}
+
+.text-primary {
+  color: var(--ifood-red) !important;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--ifood-shadow);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 4px 16px var(--ifood-shadow-hover);
+  }
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  
+  &:focus {
+    border-color: var(--ifood-red);
+    box-shadow: 0 0 0 0.2rem rgba(234, 29, 44, 0.15);
+  }
+}
+
+.btn {
+  border-radius: 999px;
+  font-weight: 500;
+  padding: 0.45rem 1.1rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+}
+
+/* === Custom Utilities === */
+.ifood-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ifood-gray-dark);
+  margin-bottom: 1.5rem;
+}
+
+.price {
+  color: var(--ifood-red);
+  font-weight: 600;
+}
+
+.badge-status {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* === Auth Pages === */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--ifood-gray-light);
+}
+
+.auth-card {
+  max-width: 420px;
+  width: 100%;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--ifood-shadow);
+  background: #fff;
+}
+
+.auth-card .title {
+  font-weight: 700;
+  color: var(--ifood-gray-dark);
+}

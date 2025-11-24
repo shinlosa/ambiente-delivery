@@ -1,0 +1,111 @@
+<div class="auth-container">
+  <div class="card auth-card">
+    <h1 class="title text-center mb-3">Criar Conta</h1>
+    <p class="text-center text-muted mb-4">Cadastre-se para fazer pedidos</p>
+
+    <div class="alert alert-danger" role="alert" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label class="form-label">Nome Completo</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="nome"
+          placeholder="Seu nome completo"
+          [class.is-invalid]="form.get('nome')?.invalid && form.get('nome')?.touched"
+        />
+        <div class="invalid-feedback" *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+          <span *ngIf="form.get('nome')?.errors?.['required']">Nome é obrigatório</span>
+          <span *ngIf="form.get('nome')?.errors?.['minlength']">Nome deve ter no mínimo 3 caracteres</span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          formControlName="email"
+          placeholder="seu@email.com"
+          [class.is-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+        />
+        <div class="invalid-feedback" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          <span *ngIf="form.get('email')?.errors?.['required']">Email é obrigatório</span>
+          <span *ngIf="form.get('email')?.errors?.['email']">Email inválido</span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Telefone</label>
+        <input
+          type="tel"
+          class="form-control"
+          formControlName="telefone"
+          placeholder="(85) 98765-4321"
+          (input)="formatTelefone($event)"
+          [class.is-invalid]="form.get('telefone')?.invalid && form.get('telefone')?.touched"
+        />
+        <div class="invalid-feedback" *ngIf="form.get('telefone')?.invalid && form.get('telefone')?.touched">
+          <span *ngIf="form.get('telefone')?.errors?.['required']">Telefone é obrigatório</span>
+          <span *ngIf="form.get('telefone')?.errors?.['pattern']">Formato: (85) 98765-4321</span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Endereço Completo</label>
+        <textarea
+          class="form-control"
+          formControlName="endereco"
+          placeholder="Rua, número, bairro, cidade - CE"
+          rows="2"
+          [class.is-invalid]="form.get('endereco')?.invalid && form.get('endereco')?.touched"
+        ></textarea>
+        <div class="invalid-feedback" *ngIf="form.get('endereco')?.invalid && form.get('endereco')?.touched">
+          <span *ngIf="form.get('endereco')?.errors?.['required']">Endereço é obrigatório</span>
+          <span *ngIf="form.get('endereco')?.errors?.['minlength']">Endereço deve ter no mínimo 10 caracteres</span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Senha</label>
+        <input
+          type="password"
+          class="form-control"
+          formControlName="senha"
+          placeholder="Mínimo 6 caracteres"
+          [class.is-invalid]="form.get('senha')?.invalid && form.get('senha')?.touched"
+        />
+        <div class="invalid-feedback" *ngIf="form.get('senha')?.invalid && form.get('senha')?.touched">
+          <span *ngIf="form.get('senha')?.errors?.['required']">Senha é obrigatória</span>
+          <span *ngIf="form.get('senha')?.errors?.['minlength']">Senha deve ter no mínimo 6 caracteres</span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirmar Senha</label>
+        <input
+          type="password"
+          class="form-control"
+          formControlName="confirmarSenha"
+          placeholder="Digite a senha novamente"
+          [class.is-invalid]="form.get('confirmarSenha')?.invalid && form.get('confirmarSenha')?.touched"
+        />
+        <div class="invalid-feedback" *ngIf="form.get('confirmarSenha')?.invalid && form.get('confirmarSenha')?.touched">
+          <span *ngIf="form.get('confirmarSenha')?.errors?.['required']">Confirmação é obrigatória</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary w-100" type="submit" [disabled]="loading || form.invalid">
+        <span *ngIf="!loading">Criar Conta</span>
+        <span *ngIf="loading">Criando conta...</span>
+      </button>
+
+      <div class="text-center mt-3">
+        <p>Já tem uma conta? <a routerLink="/login" class="text-primary fw-bold">Fazer login</a></p>
+      </div>
+    </form>
+  </div>
+</div>

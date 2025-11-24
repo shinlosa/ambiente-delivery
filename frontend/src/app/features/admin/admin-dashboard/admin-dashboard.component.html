@@ -1,0 +1,187 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <div class="ifood-container">
+      <h1 class="admin-title">
+        <i class="bi bi-speedometer2"></i>
+        Painel do Restaurante
+      </h1>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="carregando" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Carregando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!carregando" class="ifood-container">
+    <!-- Cards de Estatísticas -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon bg-primary">
+          <i class="bi bi-receipt"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">{{ totalPedidos }}</h3>
+          <p class="stat-label">Total de Pedidos</p>
+          <small class="stat-extra">{{ pedidosHoje }} hoje</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon bg-success">
+          <i class="bi bi-currency-dollar"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">R$ {{ receitaTotal.toFixed(2) }}</h3>
+          <p class="stat-label">Receita Total</p>
+          <small class="stat-extra">Pedidos entregues</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon bg-info">
+          <i class="bi bi-graph-up-arrow"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">R$ {{ ticketMedio.toFixed(2) }}</h3>
+          <p class="stat-label">Ticket Médio</p>
+          <small class="stat-extra">Por pedido entregue</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon bg-warning">
+          <i class="bi bi-people"></i>
+        </div>
+        <div class="stat-info">
+          <h3 class="stat-value">{{ totalClientes }}</h3>
+          <p class="stat-label">Clientes</p>
+          <small class="stat-extra">Cadastrados</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs de Navegação -->
+    <div class="admin-tabs">
+      <button 
+        class="tab-button"
+        [class.active]="abaSelecionada === 'pedidos'"
+        (click)="selecionarAba('pedidos')">
+        <i class="bi bi-receipt"></i>
+        Gerenciar Pedidos
+      </button>
+      <button 
+        class="tab-button"
+        [class.active]="abaSelecionada === 'clientes'"
+        (click)="selecionarAba('clientes')">
+        <i class="bi bi-people"></i>
+        Clientes
+      </button>
+    </div>
+
+    <!-- Conteúdo das Abas -->
+    <div class="tab-content">
+      <!-- Aba Pedidos -->
+      <div *ngIf="abaSelecionada === 'pedidos'" class="fade-in">
+        <div class="table-header">
+          <h2>Todos os Pedidos</h2>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Data/Hora</th>
+                <th>Itens</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let pedido of pedidos">
+                <td><strong>#{{ pedido.id }}</strong></td>
+                <td>{{ pedido.clienteNome }}</td>
+                <td>{{ formatarData(pedido.dataPedido) }}</td>
+                <td>{{ pedido.itens.length }} item(ns)</td>
+                <td class="price">R$ {{ pedido.total.toFixed(2) }}</td>
+                <td>
+                  <span class="badge" [class]="'bg-' + getStatusColor(pedido.status)">
+                    {{ getStatusLabel(pedido.status) }}
+                  </span>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <!-- Dropdown para mudar status -->
+                    <div class="btn-group" *ngIf="getStatusDisponiveis(pedido.status).length > 0">
+                      <button 
+                        type="button" 
+                        class="btn btn-sm btn-success dropdown-toggle" 
+                        data-bs-toggle="dropdown" 
+                        aria-expanded="false"
+                        title="Alterar status">
+                        <i class="bi bi-arrow-up-circle"></i>
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li *ngFor="let status of getStatusDisponiveis(pedido.status)">
+                          <a class="dropdown-item" (click)="atualizarStatusPedido(pedido.id, status)">
+                            <span class="badge me-2" [class]="'bg-' + getStatusColor(status)">
+                              {{ getStatusLabel(status) }}
+                            </span>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                    
+                    <!-- Botão cancelar -->
+                    <button 
+                      *ngIf="pedido.status !== 'cancelado' && pedido.status !== 'entregue'"
+                      class="btn btn-sm btn-danger"
+                      (click)="cancelarPedido(pedido.id)"
+                      title="Cancelar">
+                      <i class="bi bi-x-circle"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Aba Clientes -->
+      <div *ngIf="abaSelecionada === 'clientes'" class="fade-in">
+        <div class="table-header">
+          <h2>Clientes Cadastrados</h2>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Endereço</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cliente of clientes">
+                <td><strong>#{{ cliente.id }}</strong></td>
+                <td>{{ cliente.nome }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.telefone }}</td>
+                <td>{{ cliente.endereco }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

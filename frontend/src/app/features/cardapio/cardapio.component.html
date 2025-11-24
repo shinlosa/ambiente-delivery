@@ -1,0 +1,27 @@
+<div class="ifood-container cardapio-container">
+  <h1 class="page-title">Cardápio</h1>
+
+  <div *ngIf="carregando" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Carregando...</span></div>
+  </div>
+
+  <ng-container *ngIf="!carregando">
+    <div *ngFor="let categoria of categorias" class="categoria-bloco">
+      <h3 class="categoria-titulo">{{ categoria }}</h3>
+      <div class="grid">
+        <div class="item" *ngFor="let item of itens" [hidden]="item.categoria !== categoria">
+          <img [src]="item.imagem_url || item.imagemUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=200&fit=crop'" [alt]="item.nome">
+          <div class="info">
+            <h4>{{ item.nome }}</h4>
+            <p class="descricao">{{ item.descricao }}</p>
+            <div class="footer">
+              <span class="price">R$ {{ (+item.preco).toFixed(2) }}</span>
+              <button class="btn btn-primary btn-sm" (click)="adicionarAoCarrinho(item)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <app-cart-modal></app-cart-modal>
+</div>

@@ -1,0 +1,40 @@
+<div class="auth-container">
+  <div class="card auth-card">
+    <h1 class="title text-center mb-3">Entrar</h1>
+    <p class="text-center text-muted mb-4">Faça login como cliente</p>
+
+    <div class="alert alert-danger" role="alert" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="alert alert-info" role="alert">
+      <strong>Credenciais de teste:</strong><br>
+      E-mail: <code>joao.silva&#64;gmail.com</code><br>
+      Senha: <code>123456</code>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label class="form-label">E-mail</label>
+        <input type="email" class="form-control" formControlName="email" placeholder="seu@email.com">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-control" formControlName="senha" placeholder="Digite sua senha">
+      </div>
+
+      <button class="btn btn-primary w-100" type="submit" [disabled]="loading || form.invalid">
+        <span *ngIf="!loading">Entrar</span>
+        <span *ngIf="loading">Entrando...</span>
+      </button>
+
+      <div class="text-center mt-3">
+        <p class="mb-2">
+          Não tem uma conta? <a routerLink="/registro" class="text-primary fw-bold">Criar conta</a>
+        </p>
+        <a routerLink="/admin/login" class="text-muted small">Sou administrador</a>
+      </div>
+    </form>
+  </div>
+</div>

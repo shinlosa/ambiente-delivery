@@ -1,0 +1,157 @@
+<div class="pedido-create-container">
+  <div class="ifood-container">
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="bi bi-bag-plus"></i>
+        Criar Novo Pedido
+      </h1>
+      <p class="page-subtitle">Preencha os dados abaixo para criar seu pedido</p>
+    </div>
+
+    <div class="form-card">
+      <form [formGroup]="pedidoForm" (ngSubmit)="finalizarPedido()">
+        <!-- Resumo do Pedido -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6">
+            <div class="p-3 border rounded bg-light">
+              <div class="d-flex align-items-center mb-1">
+                <i class="bi bi-shop me-2"></i>
+                <strong>Restaurante</strong>
+              </div>
+              <div>Casa ShinLosa</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="p-3 border rounded bg-light">
+              <div class="d-flex align-items-center mb-1">
+                <i class="bi bi-person me-2"></i>
+                <strong>Cliente</strong>
+              </div>
+              <div>{{ clienteAtual?.nome || auth.user?.name || 'Cliente' }}</div>
+              <small class="text-muted" *ngIf="clienteAtual?.endereco">
+                <i class="bi bi-geo-alt me-1"></i>{{ clienteAtual?.endereco }}
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Itens do Pedido -->
+        <div class="itens-section">
+          <div class="section-header">
+            <h3>
+              <i class="bi bi-list-ul"></i>
+              Itens do Pedido
+            </h3>
+            <button 
+              type="button" 
+              class="btn btn-secondary"
+              (click)="adicionarItem()">
+              <i class="bi bi-plus-circle"></i> Adicionar Item
+            </button>
+          </div>
+
+          <div formArrayName="itens" class="itens-list">
+            <div *ngFor="let item of itens.controls; let i = index" 
+                 [formGroupName]="i" 
+                 class="item-card fade-in">
+              
+              <div class="item-header">
+                <span class="item-number">Item {{ i + 1 }}</span>
+                <button 
+                  type="button" 
+                  class="btn btn-danger btn-sm"
+                  (click)="removerItem(i)"
+                  [disabled]="itens.length === 1"
+                  title="Remover item">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+
+              <div class="row">
+                <div class="col-md-5 mb-3">
+                  <label [for]="'descricao_' + i" class="form-label">
+                    Descrição <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    [id]="'descricao_' + i"
+                    class="form-control"
+                    [class.is-invalid]="itemCampoInvalido(i, 'descricao')"
+                    formControlName="descricao"
+                    placeholder="Ex: Pizza Margherita Grande">
+                  <div class="invalid-feedback" *ngIf="itemCampoInvalido(i, 'descricao')">
+                    Descrição é obrigatória (mín. 3 caracteres).
+                  </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                  <label [for]="'quantidade_' + i" class="form-label">
+                    Quantidade <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="number" 
+                    [id]="'quantidade_' + i"
+                    class="form-control"
+                    [class.is-invalid]="itemCampoInvalido(i, 'quantidade')"
+                    formControlName="quantidade"
+                    min="1">
+                  <div class="invalid-feedback" *ngIf="itemCampoInvalido(i, 'quantidade')">
+                    Quantidade deve ser pelo menos 1.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label [for]="'preco_' + i" class="form-label">
+                    Preço Unitário (R$) <span class="text-danger">*</span>
+                  </label>
+                  <input 
+                    type="number" 
+                    [id]="'preco_' + i"
+                    class="form-control"
+                    [class.is-invalid]="itemCampoInvalido(i, 'preco')"
+                    formControlName="preco"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="0.00">
+                  <div class="invalid-feedback" *ngIf="itemCampoInvalido(i, 'preco')">
+                    Preço deve ser maior que R$ 0,00.
+                  </div>
+                </div>
+              </div>
+
+              <div class="item-subtotal">
+                <span class="subtotal-label">Subtotal:</span>
+                <span class="subtotal-value">R$ {{ calcularTotalItem(i).toFixed(2) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total e Botão de Finalizar -->
+        <div class="pedido-footer">
+          <div class="total-box">
+            <div class="total-info">
+              <span class="total-label">Total do Pedido</span>
+              <span class="total-value">R$ {{ calcularTotalPedido().toFixed(2) }}</span>
+            </div>
+          </div>
+          
+          <div class="action-buttons">
+            <button 
+              type="button" 
+              class="btn btn-outline-secondary btn-lg"
+              routerLink="/cardapio">
+              <i class="bi bi-arrow-left"></i> Voltar
+            </button>
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-lg">
+              <i class="bi bi-check-circle"></i> Finalizar Pedido
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
